@@ -12,8 +12,8 @@
 <img class="{{ include.class }}" src="{{ site.baseurl }}/content/uploads/photos/{{ include.file }}" alt="{{ include.alt | escape }}" loading="{{ loading }}" decoding="async">
 {%- else -%}
 {%- assign ws = include.widths | split: "," -%}
-{%- capture webp -%}{%- for w in ws -%}/assets/images/{{ include.file }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}{%- endcapture -%}
-{%- capture jpg -%}{%- for w in ws -%}/assets/images/{{ include.file }}-{{ w }}.jpg {{ w }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}{%- endcapture -%}
+{%- capture webp -%}{%- for w in ws -%}{{ site.baseurl }}/assets/images/{{ include.file }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}{%- endcapture -%}
+{%- capture jpg -%}{%- for w in ws -%}{{ site.baseurl }}/assets/images/{{ include.file }}-{{ w }}.jpg {{ w }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}{%- endcapture -%}
 <picture>
   <source type="image/webp" srcset="{{ webp }}" sizes="{{ include.sizes }}">
   <img class="{{ include.class }}" src="{{ site.baseurl }}/assets/images/{{ include.file }}-{{ ws[0] }}.jpg" srcset="{{ jpg }}" sizes="{{ include.sizes }}" width="{{ include.width }}" height="{{ include.height }}" alt="{{ include.alt | escape }}" loading="{{ loading }}" decoding="async"{% if include.eager %} fetchpriority="high"{% endif %}>

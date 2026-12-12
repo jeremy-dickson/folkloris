@@ -13,8 +13,8 @@
           a file name (bild.jpg) = uploaded to content/photos.
         {%- endcomment -%}
         {%- assign poster = "" -%}
-        {%- if v.poster contains "." -%}{%- capture poster -%}/content/uploads/photos/{{ v.poster }}{%- endcapture -%}
-        {%- elsif v.poster -%}{%- capture poster -%}/assets/images/{{ v.poster }}-960.jpg{%- endcapture -%}{%- endif %}
+        {%- if v.poster contains "." -%}{%- capture poster -%}{{ site.baseurl }}/content/uploads/photos/{{ v.poster }}{%- endcapture -%}
+        {%- elsif v.poster -%}{%- capture poster -%}{{ site.baseurl }}/assets/images/{{ v.poster }}-960.jpg{%- endcapture -%}{%- endif %}
         {%- if v.file %}
         <video controls playsinline width="480" height="270" aria-label="{{ v.title | escape }}"{% if poster != "" %} preload="none" poster="{{ poster }}" src="{{ site.baseurl }}/content/uploads/videos/{{ v.file }}"{% else %} preload="metadata" src="{{ site.baseurl }}/content/uploads/videos/{{ v.file }}#t=0.1"{% endif %}></video>
         {%- elsif v.poster contains "." %}
