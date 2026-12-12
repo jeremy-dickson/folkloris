@@ -1,0 +1,7 @@
+{%- assign p = site.data.photos.bottom -%}
+<div class="band-closing">
+<figure class="photo photo-closing">
+  {% include picture.html file=p.file widths="760,1500" width="760" height="512" sizes="(max-width: 749px) 88vw, 742px" alt=p.alt %}
+  <figcaption>{{ p.credit }}</figcaption>
+</figure>
+</div>

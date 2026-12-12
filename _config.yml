@@ -1,0 +1,31 @@
+# Technical settings. Editors don't need this file: everything they change
+# (texts, gigs, members, photos, recordings, title, email) is in content/.
+
+title: Folkloris          # fallback only; the real one is content/settings.yml
+url: "https://folkloris.ch"
+lang: de
+og_image: /assets/images/og-image.jpg
+timezone: Europe/Zurich
+
+# content/*.yml are the site's data files (site.data.gigs, ...).
+# content/uploads/{photos,videos,audio} are published as they are. (They
+# must not share a name with a .yml here: Jekyll reads folders in data_dir
+# as data too, and the folder would replace the file.)
+data_dir: content
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - "content/*.yml"
+  - "content/*.md"
+  - "content/uploads/*/README.md"
+  - reference
+  - tools
+  - README.md
+  - ANLEITUNG.md
+  - MIGRATION.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

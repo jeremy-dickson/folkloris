@@ -1,0 +1,42 @@
+# ==========================================================================
+#  REINHÖREN (Videos und Musik)
+#
+#  Jeder Block mit "heading" ist eine Gruppe mit Überschrift.
+#  "note" (klein neben der Überschrift) ist freiwillig.
+#
+#  Videos:  title  = Titel, der auf dem Video steht
+#           file   = Videodatei (MP4), zuerst in den Ordner content/uploads/videos
+#                    hochladen, z. B.  file: ugros.mp4
+#           alt    = kurze Beschreibung (für blinde Menschen und Google)
+#           poster = Vorschaubild (freiwillig). Weglassen = die Website
+#                    zeigt das erste Bild des Videos. Eigenes Bild: zuerst
+#                    in content/uploads/photos hochladen, z. B.  poster: konzert.jpg
+#
+#  Musik:   title    = Titel des Stücks
+#           duration = Länge, z. B. "03:05" (mit Anführungszeichen!)
+#           file     = MP3-Datei, zuerst in den Ordner content/uploads/audio
+#                      hochladen, z. B.  file: balamouk.mp3
+#
+#  Solange "file" leer ist, erscheint nur das Vorschaubild bzw. der Titel.
+# ==========================================================================
+
+- heading: "Integra Festival Liestal, 23.08.2025"
+  note: "(Aufnahmen: Attila Stetak)"
+  videos:
+    - title: "Ugrós"
+      poster: video-ugros
+      alt: "Ugrós, Integra Festival Liestal, August 2025"
+      file:
+    - title: "In Hell I'll Be In Good Company"
+      poster: video-in-hell
+      alt: "In Hell I'll Be In Good Company, Integra Festival Liestal, August 2025"
+      file:
+
+- heading: "Open Mic Liestal, 13.11.2026"
+  audio:
+    - title: "Balamouk"
+      duration: "03:05"
+      file:
+    - title: "Kolomeyke"
+      duration: "03:17"
+      file:

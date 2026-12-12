@@ -1,0 +1,142 @@
+# Migration checklist: Wix → GitHub Pages
+
+For Jeremy. Nothing here has been done; every step is yours. Work top to
+bottom: the order is chosen so the site and email are never offline.
+
+**Hard deadline: turn off Wix auto-renewal before 10 January 2027.**
+
+What we know (read-only DNS lookup, 2026-12-12):
+
+| Record | Current value | Meaning |
+|---|---|---|
+| NS | `ns8.wixdns.net`, `ns9.wixdns.net` | **DNS is hosted at Wix** |
+| A (apex) | 185.230.63.107 / .171 / .186 | Wix web servers |
+| CNAME `www` | `cdn3.wixdns.net` | Wix |
+| **MX** | `10 mx1.mail.hostpoint.ch`, `10 mx2.mail.hostpoint.ch` | **@folkloris.ch email is at Hostpoint**, not Wix |
+| TXT | `v=spf1 redirect=spf-permissive.mail.hostpoint.ch` | SPF for Hostpoint mail |
+
+The registrar isn't visible in public .ch whois. Find it in the Wix
+dashboard (see step 3).
+
+---
+
+## 1. Save everything from Wix first
+
+- [ ] In Wix → **Media Manager**, download:
+  - [ ] Video "Ugrós" (Integra Festival 2025)
+  - [ ] Video "In Hell I'll Be In Good Company" (Integra Festival 2025)
+  - [ ] Audio "Balamouk" (Open Mic 2026)
+  - [ ] Audio "Kolomeyke" (Open Mic 2026)
+  - [ ] Any photos not already in `reference/images-original/`
+- [ ] Or get the original recordings from the band, which are probably better.
+- [ ] Current sizes on Wix: both videos are 1080p at about 24–25 MB (just
+      under GitHub's 25 MB web upload limit); Wix also has 720p copies at
+      about 12–13 MB. Balamouk MP3 is 2.8 MB.
+- [ ] Prepare the files for the site: video at **720p** (about 13 MB) and MP3
+      as they are. Upload them to `content/uploads/videos/` and
+      `content/uploads/audio/` and enter the file names under `file:` in
+      `content/listen.yml`. The players then replace the stand-in images.
+- [ ] Check for anything else at Wix: form submissions, a mailing list, other
+      pages. The live site has only the one page.
+
+## 2. Create the GitHub repository and turn on Pages
+
+- [x] Repository created: `https://github.com/jeremy-dickson/folkloris` (public),
+      GitHub Pages on, deploying from branch `main`, folder `/ (root)`.
+- [ ] Add your wife as a collaborator: repository → **Settings →
+      Collaborators → Add people**.
+- [ ] Check the preview at `https://jeremy-dickson.github.io/folkloris/`. Paths
+      use `site.baseurl`, which GitHub sets to `/folkloris` there and to
+      nothing once the custom domain is set, so both addresses work.
+- [ ] Recommended: **verify the domain** for your account (GitHub → your
+      profile Settings → Pages → Add a verified domain) so no one else can claim
+      folkloris.ch on GitHub. It asks for a TXT record; add it in step 4.
+- [ ] **Not yet:** the custom domain. There is deliberately no `CNAME` file in
+      the repo: with one, the preview address would redirect to folkloris.ch,
+      which still shows Wix. You set it in step 5.
+
+## 3. Decide where DNS will live after Wix
+
+Wix hosts the DNS today, so it disappears when Wix goes. Pick one:
+
+- **Hostpoint** (simplest if the band already has a Hostpoint account for
+  the mail): Hostpoint can host the DNS zone, and the MX records are already
+  theirs.
+- **Cloudflare** (free DNS): fine too, but the MX/SPF records must be copied
+  over exactly.
+
+In the Wix dashboard → **Domains**, check whether the domain was **bought
+through Wix** (registered at Wix) or only **connected** (registered elsewhere,
+e.g. Hostpoint).
+
+- [ ] Domain registered at: ________________
+
+## 4. Build the new DNS zone *before* switching
+
+At the new DNS host, create:
+
+- [ ] **Email (critical, do this first):**
+  - `MX  @  10 mx1.mail.hostpoint.ch`
+  - `MX  @  10 mx2.mail.hostpoint.ch`
+  - `TXT @  "v=spf1 redirect=spf-permissive.mail.hostpoint.ch"`
+  - [ ] Open the full zone in Wix DNS settings and copy **every other record**
+        too. The lookup above can't see records such as DKIM (`…._domainkey`),
+        `autodiscover`/`autoconfig` or `_dmarc`. Missing ones break mail or
+        mail-client setup.
+- [ ] **GitHub Pages, apex (`folkloris.ch`):**
+  - `A     @  185.199.108.153`
+  - `A     @  185.199.109.153`
+  - `A     @  185.199.110.153`
+  - `A     @  185.199.111.153`
+  - `AAAA  @  2606:50c0:8000::153`
+  - `AAAA  @  2606:50c0:8001::153`
+  - `AAAA  @  2606:50c0:8002::153`
+  - `AAAA  @  2606:50c0:8003::153`
+- [ ] **www:** `CNAME www jeremy-dickson.github.io.` (the account name,
+      not the repo name)
+- [ ] The GitHub domain-verification TXT record from step 2
+- [ ] If using Cloudflare: set these records to **DNS only** (grey cloud) so
+      GitHub can issue the HTTPS certificate.
+
+Check these IPs against GitHub's docs on the day ("Managing a custom domain
+for your GitHub Pages site"). They have been stable for years.
+
+## 5. Switch
+
+- [ ] If the domain **stays with its current registrar**: change the
+      nameservers from `ns8/ns9.wixdns.net` to the new DNS host's.
+- [ ] If the domain is **registered at Wix** and you're moving it out:
+  - Wix → Domains → the domain → **Advanced → Transfer away from Wix** →
+    Wix sends the **authorisation code** (transfer code) by email.
+  - Start the transfer at the new registrar (e.g. Hostpoint) with that code.
+    .ch transfers usually complete within hours to a day.
+  - Make sure the new registrar uses the DNS zone you prepared in step 4.
+- [ ] GitHub → repository → Settings → Pages → **Custom domain**:
+      `folkloris.ch` → Save. GitHub commits a `CNAME` file for you; pull it
+      before your next local change.
+- [ ] Wait for DNS to propagate (minutes to a few hours). Check:
+      `dig +short NS folkloris.ch`, `dig +short A folkloris.ch`,
+      `dig +short MX folkloris.ch`
+- [ ] **Send a test email to an @folkloris.ch address and reply from it.**
+
+## 6. HTTPS
+
+- [ ] GitHub → Settings → Pages: once the DNS check is green and the
+      certificate is issued (can take up to an hour), tick **Enforce HTTPS**.
+- [ ] Check `https://folkloris.ch`, `https://www.folkloris.ch` (should
+      redirect) and `http://folkloris.ch` (should redirect to https).
+
+## 7. Close Wix
+
+- [ ] **Before 10 January 2027:** Wix → Account → **Premium Subscriptions** →
+      turn off **auto-renew** for the site plan (and for the domain, if the
+      domain is at Wix and has been transferred out).
+- [ ] Only after the new site and email have run fine for a few days: cancel
+      the plan. Don't delete the Wix site until you're sure nothing is missing.
+
+## 8. Afterwards
+
+- [ ] Send your wife the GitHub address and [ANLEITUNG.md](ANLEITUNG.md), and
+      fill the address in at the top of ANLEITUNG.md.
+- [ ] Optionally submit `https://folkloris.ch/sitemap.xml` in Google Search
+      Console.

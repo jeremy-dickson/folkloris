@@ -1,0 +1,52 @@
+<section id="reinhoeren" class="section listen">
+  <h2>Reinhören</h2>
+  {%- for group in site.data.listen %}
+  <div class="media-group">
+    <p class="media-heading">{{ group.heading }}{% if group.note %} <small>{{ group.note }}</small>{% endif %}</p>
+    {%- if group.videos %}
+    <div class="media-grid">
+      {%- for v in group.videos %}
+      <div class="video">
+        {%- comment -%}
+          poster: empty = the browser shows the video's first frame;
+          a stem (video-ugros) = generated -960.jpg in assets/images;
+          a file name (bild.jpg) = uploaded to content/photos.
+        {%- endcomment -%}
+        {%- assign poster = "" -%}
+        {%- if v.poster contains "." -%}{%- capture poster -%}/content/uploads/photos/{{ v.poster }}{%- endcapture -%}
+        {%- elsif v.poster -%}{%- capture poster -%}/assets/images/{{ v.poster }}-960.jpg{%- endcapture -%}{%- endif %}
+        {%- if v.file %}
+        <video controls playsinline width="480" height="270" aria-label="{{ v.title | escape }}"{% if poster != "" %} preload="none" poster="{{ poster }}" src="{{ site.baseurl }}/content/uploads/videos/{{ v.file }}"{% else %} preload="metadata" src="{{ site.baseurl }}/content/uploads/videos/{{ v.file }}#t=0.1"{% endif %}></video>
+        {%- elsif v.poster contains "." %}
+        <img src="{{ poster }}" width="480" height="270" alt="{{ v.alt | escape }}" loading="lazy" decoding="async">
+        {%- elsif v.poster %}
+        {% include picture.html file=v.poster widths="480,960" width="480" height="270" sizes="(max-width: 749px) 88vw, 480px" alt=v.alt %}
+        {%- endif %}
+        <span class="video-title" aria-hidden="true">{{ v.title }}</span>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- if group.audio %}
+    <div class="media-grid">
+      {%- for a in group.audio %}
+      <div class="track">
+        <picture>
+          <source type="image/webp" srcset="{{ site.baseurl }}/assets/images/audio-cover.webp">
+          <img class="track-cover" src="{{ site.baseurl }}/assets/images/audio-cover.jpg" width="70" height="70" alt="" loading="lazy">
+        </picture>
+        <div class="track-body">
+          <p class="track-title">{{ a.title }}</p>
+          {%- if a.file %}
+          <audio controls preload="none" src="{{ site.baseurl }}/content/uploads/audio/{{ a.file }}" aria-label="{{ a.title | escape }}"></audio>
+          {%- else %}
+          <p class="track-time">{{ a.duration }}</p>
+          {%- endif %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  {%- endfor %}
+</section>

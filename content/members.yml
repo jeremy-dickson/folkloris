@@ -1,0 +1,26 @@
+# ==========================================================================
+#  BANDMITGLIEDER (Liste unter "Über uns")
+#
+#  Für jedes Mitglied ein Block:
+#
+#  - name: Vorname Nachname
+#    instruments: Instrument und Instrument
+#
+#  Erscheint als:  Vorname Nachname - Instrument und Instrument
+#  Die Reihenfolge hier ist die Reihenfolge auf der Seite.
+# ==========================================================================
+
+- name: Dóra Stetak
+  instruments: Kontrabass
+
+- name: Deborah Vogt
+  instruments: Klarinette und Tin Whistle
+
+- name: Jeremy Dickson
+  instruments: Piano und Bodhrán
+
+- name: Dominique Meschberger
+  instruments: Violine und Gitarre
+
+- name: Maria Dickson
+  instruments: Violine und Viola

@@ -1,0 +1,4 @@
+{%- include email.html -%}
+<footer class="site-footer">
+  <p>{{ site.data.settings.footer | replace: site.data.settings.email, email_link }}</p>
+</footer>

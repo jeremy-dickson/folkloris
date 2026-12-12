@@ -1,0 +1,6 @@
+{%- include email.html -%}
+{%- capture contact -%}{% include_relative content/contact.md %}{%- endcapture -%}
+<section id="kontakt" class="section contact">
+  <h2>Kontakt</h2>
+  <div class="contact-text">{{ contact | split: "-->" | last | markdownify | replace: site.data.settings.email, email_button }}</div>
+</section>

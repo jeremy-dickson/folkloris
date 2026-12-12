@@ -1,0 +1,5 @@
+{%- assign p = site.data.photos.top -%}
+<figure class="photo photo-hero">
+  {% include picture.html file=p.file widths="800,1600" width="800" height="469" sizes="(max-width: 749px) 88vw, 791px" alt=p.alt eager=true %}
+  <figcaption>{{ p.credit }}</figcaption>
+</figure>

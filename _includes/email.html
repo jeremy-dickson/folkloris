@@ -1,0 +1,12 @@
+{%- comment -%}
+  Builds a lightly obfuscated mailto link for site.data.settings.email: every "@" and "."
+  is written as an HTML entity and "mailto:" is entity-encoded. Browsers
+  decode it, so it works without JavaScript; naive address harvesters that
+  grep the raw HTML for user@domain don't see an address.
+  Include it, then use:  {{ text | replace: site.data.settings.email, email_link }}
+  or, for the pill button: {{ text | replace: site.data.settings.email, email_button }}
+{%- endcomment -%}
+{%- assign email_encoded = site.data.settings.email | replace: "@", "&#64;" | replace: ".", "&#46;" -%}
+{%- capture email_href -%}&#109;&#97;&#105;&#108;&#116;&#111;&#58;{{ email_encoded }}{%- endcapture -%}
+{%- capture email_link -%}<a href="{{ email_href }}">{{ email_encoded }}</a>{%- endcapture -%}
+{%- capture email_button -%}<a class="btn" href="{{ email_href }}"><span class="btn-label">{{ email_encoded }}</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>{%- endcapture -%}

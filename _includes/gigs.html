@@ -1,0 +1,24 @@
+{%- comment -%}
+  Splits _data/gigs.yml into upcoming and past by comparing each date with the
+  build date (GitHub rebuilds on every commit). A gig on the build day still
+  counts as upcoming. Both lists run oldest first, as on the original site.
+{%- endcomment -%}
+{%- assign months = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+{%- assign today = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign gigs = site.data.gigs | sort: "date" -%}
+{%- capture upcoming -%}{%- for g in gigs -%}{%- assign d = g.date | date: "%Y%m%d" | plus: 0 -%}{%- if d >= today -%}{%- include gig.html -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- capture past -%}{%- for g in gigs -%}{%- assign d = g.date | date: "%Y%m%d" | plus: 0 -%}{%- if d < today -%}{%- include gig.html -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+<section id="auftritte" class="section band-grey">
+  <h2>Auftritte</h2>
+  <div class="text gigs">
+    <h3>Kommende Auftritte:</h3>
+    <ul>
+      {%- if upcoming == "" %}
+      <li class="planned">In Planung</li>
+      {%- else %}{{ upcoming }}{% endif %}
+    </ul>
+    <h3>Vergangene Auftritte:</h3>
+    <ul>{{ past }}
+    </ul>
+  </div>
+</section>

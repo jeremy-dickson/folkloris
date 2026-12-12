@@ -1,0 +1,60 @@
+# ==========================================================================
+#  AUFTRITTE
+#
+#  Für jeden Auftritt genau ein Block wie dieser:
+#
+#  - date: 2027-03-20          ← Datum: Jahr-Monat-Tag (mit Bindestrichen)
+#    time: 20h                 ← Uhrzeit (darf fehlen; Zeile einfach weglassen)
+#    title: Konzert            ← Was
+#    place: Liestal            ← Wo (darf fehlen; Zeile einfach weglassen)
+#
+#  So erscheint er auf der Seite:  20. März 2027, 20h - Konzert, Liestal
+#
+#  - Die Reihenfolge hier ist egal – die Seite sortiert selbst.
+#  - Die Seite teilt selbst in "Kommende" und "Vergangene" Auftritte auf.
+#    Gibt es keine kommenden Auftritte, steht dort "In Planung".
+#  - Jede Zeile beginnt mit genau so vielen Leerzeichen wie im Beispiel.
+#  - Enthält ein Text einen Doppelpunkt ":", setze ihn in "Anführungszeichen".
+# ==========================================================================
+
+- date: 2024-08-17
+  title: Private Feier
+  place: Basel
+
+- date: 2024-12-07
+  title: Private Feier
+  place: Laufwerk Liestal
+
+- date: 2025-04-26
+  title: Frühlingsmarkt Liestal
+
+- date: 2025-08-23
+  title: Integra Festival Liestal
+
+- date: 2025-09-06
+  title: Private Feier
+  place: Liestal
+
+- date: 2025-09-21
+  title: Kulturfest Laufen
+
+- date: 2025-11-23
+  time: 14h
+  title: Foyer Public
+  place: Theater Basel
+
+- date: 2025-12-19
+  title: Private Feier
+  place: Laufwerk Liestal
+
+- date: 2025-12-20
+  title: Private Feier
+  place: Pöstli Rifferswil ZH
+
+- date: 2026-05-30
+  title: Private Feier
+  place: Liestal
+
+- date: 2026-11-13
+  title: Open Mic
+  place: Liestal
