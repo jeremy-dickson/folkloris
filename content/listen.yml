@@ -27,17 +27,17 @@
     - title: "Ugrós"
       poster: video-ugros
       alt: "Ugrós, Integra Festival Liestal, August 2025"
-      file:
+      file: ugros.mp4
     - title: "In Hell I'll Be In Good Company"
       poster: video-in-hell
       alt: "In Hell I'll Be In Good Company, Integra Festival Liestal, August 2025"
-      file:
+      file: in-hell.mp4
 
 - heading: "Open Mic Liestal, 13.11.2026"
   audio:
     - title: "Balamouk"
       duration: "03:05"
-      file:
+      file: balamouk.mp3
     - title: "Kolomeyke"
       duration: "03:17"
-      file:
+      file: kolomeyke.mp3

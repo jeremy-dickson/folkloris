@@ -22,20 +22,13 @@ dashboard (see step 3).
 
 ## 1. Save everything from Wix first
 
-- [ ] In Wix → **Media Manager**, download:
-  - [ ] Video "Ugrós" (Integra Festival 2025)
-  - [ ] Video "In Hell I'll Be In Good Company" (Integra Festival 2025)
-  - [ ] Audio "Balamouk" (Open Mic 2026)
-  - [ ] Audio "Kolomeyke" (Open Mic 2026)
-  - [ ] Any photos not already in `reference/images-original/`
-- [ ] Or get the original recordings from the band, which are probably better.
-- [ ] Current sizes on Wix: both videos are 1080p at about 24–25 MB (just
-      under GitHub's 25 MB web upload limit); Wix also has 720p copies at
-      about 12–13 MB. Balamouk MP3 is 2.8 MB.
-- [ ] Prepare the files for the site: video at **720p** (about 13 MB) and MP3
-      as they are. Upload them to `content/uploads/videos/` and
-      `content/uploads/audio/` and enter the file names under `file:` in
-      `content/listen.yml`. The players then replace the stand-in images.
+- [x] Media Manager downloaded (2026-12-13). Both Integra videos and both MP3s
+      are on the site in `content/uploads/`; the videos were converted from
+      1080p HEVC `.mov` (32–34 MB, which Chrome and Firefox can't reliably
+      play) to 720p H.264 MP4 (7.6 and 9.3 MB). The full-quality `.mov`
+      originals are in `reference/media-original/` (local only).
+- [x] Files that were in the Media Manager but aren't on the live page are in
+      `archive-unused/` (local only, with a README).
 - [ ] Check for anything else at Wix: form submissions, a mailing list, other
       pages. The live site has only the one page.
 

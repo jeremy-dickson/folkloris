@@ -12,3 +12,7 @@ Gemfile.lock
 # only the capture of the original Wix site is kept in the repo.
 reference/*.png
 !reference/original-*.png
+
+# Full-quality media masters and unused Wix downloads stay local
+reference/media-original/
+archive-unused/
