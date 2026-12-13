@@ -2,11 +2,10 @@
 ==========================================================================
   TEXT "KONTAKT"
 
-  Ändere nur den Text UNTER dieser Box.
-  Diese Box selbst bitte nicht löschen.
-  Ein neuer Absatz = eine leere Zeile dazwischen.
-  Die E-Mail-Adresse einfach normal hinschreiben – sie wird automatisch
-  zu einem Link (die Adresse selbst stellst du in _config.yml ein).
+  Change only the text BELOW this box. Please don't delete the box itself.
+  New paragraph = leave an empty line in between.
+  Just write the email address normally: it becomes a link by itself
+  (the address itself is set in content/settings.yml).
 ==========================================================================
 -->
 Wir spielen gerne für euch! Anfragen: folkloris@bluewin.ch

@@ -136,7 +136,7 @@ for your GitHub Pages site"). They have been stable for years.
 
 ## 8. Afterwards
 
-- [ ] Send your wife the GitHub address and [ANLEITUNG.md](ANLEITUNG.md), and
-      fill the address in at the top of ANLEITUNG.md.
+- [ ] Send your wife the GitHub address and [INSTRUCTIONS.md](INSTRUCTIONS.md)
+      (the address is already filled in at the top).
 - [ ] Optionally submit `https://folkloris.ch/sitemap.xml` in Google Search
       Console.

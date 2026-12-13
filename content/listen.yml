@@ -1,23 +1,24 @@
 # ==========================================================================
-#  REINHÖREN (Videos und Musik)
+#  REINHÖREN (videos and music)
 #
-#  Jeder Block mit "heading" ist eine Gruppe mit Überschrift.
-#  "note" (klein neben der Überschrift) ist freiwillig.
+#  Every block starting with "heading" is a group with a heading.
+#  "note" (small text next to the heading) is optional.
 #
-#  Videos:  title  = Titel, der auf dem Video steht
-#           file   = Videodatei (MP4), zuerst in den Ordner content/uploads/videos
-#                    hochladen, z. B.  file: ugros.mp4
-#           alt    = kurze Beschreibung (für blinde Menschen und Google)
-#           poster = Vorschaubild (freiwillig). Weglassen = die Website
-#                    zeigt das erste Bild des Videos. Eigenes Bild: zuerst
-#                    in content/uploads/photos hochladen, z. B.  poster: konzert.jpg
+#  Videos:  title  = the title shown on the video
+#           file   = the video file (MP4 or M4V). Upload it to the folder
+#                    content/uploads/videos first, e.g.  file: ugros.mp4
+#           alt    = a short description (for blind visitors and Google)
+#           poster = preview image (optional). Leave it out and the site
+#                    shows the video's first frame. For your own image,
+#                    upload it to content/uploads/photos first, then
+#                    e.g.  poster: konzert.jpg
 #
-#  Musik:   title    = Titel des Stücks
-#           duration = Länge, z. B. "03:05" (mit Anführungszeichen!)
-#           file     = MP3-Datei, zuerst in den Ordner content/uploads/audio
-#                      hochladen, z. B.  file: balamouk.mp3
+#  Music:   title    = the title of the piece
+#           duration = its length, e.g. "03:05" (with quotation marks!)
+#           file     = the MP3 file. Upload it to content/uploads/audio
+#                      first, e.g.  file: balamouk.mp3
 #
-#  Solange "file" leer ist, erscheint nur das Vorschaubild bzw. der Titel.
+#  While "file" is empty, only the preview image or the title is shown.
 # ==========================================================================
 
 - heading: "Integra Festival Liestal, 23.08.2025"

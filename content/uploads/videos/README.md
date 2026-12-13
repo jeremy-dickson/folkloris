@@ -1,8 +1,8 @@
 # Videos
 
-Neue Videos hier hochladen: **Add file → Upload files**.
+Upload new videos here: **Add file → Upload files**.
 
-- Format **MP4**, höchstens **25 MB** (sonst lehnt GitHub die Datei ab).
-  Siehe ANLEITUNG.md, „Ein Video verkleinern“.
-- Dateiname **ohne Leerzeichen und Umlaute**, z. B. `ugros.mp4`.
-- Danach das Video in `content/listen.yml` eintragen.
+- Format **MP4** (or M4V), **25 MB** at most, or GitHub rejects the file.
+  See INSTRUCTIONS.md, "Shrink the video".
+- File name **without spaces or umlauts**, e.g. `ugros.mp4`.
+- Then add the video to `content/listen.yml`.

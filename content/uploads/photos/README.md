@@ -1,8 +1,8 @@
-# Fotos
+# Photos
 
-Neue Fotos hier hochladen: **Add file → Upload files**.
+Upload new photos here: **Add file → Upload files**.
 
-- JPG, etwa **1600 Pixel breit** (nicht die riesige Originaldatei).
-- Dateiname **ohne Leerzeichen und Umlaute**, z. B. `band-2027.jpg`.
-- Danach den Namen in `content/photos.yml` eintragen – sonst erscheint das
-  Foto nicht auf der Website. Bildnachweis nicht vergessen!
+- JPG, about **1600 pixels wide** (not the huge original file).
+- File name **without spaces or umlauts**, e.g. `band-2027.jpg`.
+- Then enter the name in `content/photos.yml`, or the photo won't appear on
+  the site. Don't forget the photo credit!

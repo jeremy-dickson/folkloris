@@ -5,7 +5,8 @@ hosted on GitHub Pages. Content, section order and layout follow the former
 Wix page; the styling was refreshed in December 2026 (Inter / Inter Tight,
 white with thin dividers, rounded photos, one orange accent, the redrawn
 vector logo).
-Editors use [ANLEITUNG.md](ANLEITUNG.md) (German); the move from Wix is in
+Editors use [INSTRUCTIONS.md](INSTRUCTIONS.md). The visible site is German;
+all editor instructions are English. The move from Wix is in
 [MIGRATION.md](MIGRATION.md).
 
 ## How it works
@@ -19,7 +20,7 @@ deploy, which takes about 1–2 minutes.
 
 | Path | What | Who edits it |
 |---|---|---|
-| `content/` | **Everything an editor touches.** Jekyll's `data_dir`, so `content/*.yml` are `site.data.*`. A German `README.md` there is shown by GitHub under the file list | editor |
+| `content/` | **Everything an editor touches.** Jekyll's `data_dir`, so `content/*.yml` are `site.data.*`. A `README.md` there is shown by GitHub under the file list | editor |
 | `content/settings.yml` | Site title, description, tagline, contact email, footer text | editor |
 | `content/gigs.yml` | Gigs: `date`, optional `time`, `title`, optional `place` | editor |
 | `content/members.yml` | Band members and instruments | editor |
@@ -35,7 +36,7 @@ deploy, which takes about 1–2 minutes.
 | `reference/` | Phase 1 capture of the Wix site and Phase 3 comparisons (not published) | — |
 | `tools/` | Capture, image and comparison scripts (not published) | — |
 
-Every editor-facing file starts with instructions in German.
+Every editor-facing file starts with instructions in English (the site text itself is German).
 
 ### Behaviour worth knowing
 

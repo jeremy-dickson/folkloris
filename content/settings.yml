@@ -1,23 +1,23 @@
 # ==========================================================================
-#  GRUNDEINSTELLUNGEN DER WEBSITE
+#  BASIC SETTINGS
 #
-#  Ändere nur den Text nach dem Doppelpunkt.
-#  Wichtig: Text mit einem Doppelpunkt ":" darin muss in "Anführungszeichen"
-#  stehen. Die Einrückung (Leerzeichen am Zeilenanfang) nicht verändern.
+#  Change only the text after the colon.
+#  If a text contains a colon ":", it must be in "quotation marks".
+#  Don't change the indentation (spaces at the start of a line).
 # ==========================================================================
 
-# Name der Band (erscheint im Browser-Tab und bei geteilten Links)
+# Band name (shown in the browser tab and when someone shares the link)
 title: Folkloris
 
-# Kurzbeschreibung (erscheint bei Google und wenn jemand den Link teilt)
+# Short description (shown by Google and when someone shares the link)
 description: "Folkloris – die Folkband vom Orisufer! Musik aus verschiedenen Kulturen aus Liestal."
 
-# Kontakt-E-Mail. Überall, wo diese Adresse im Text vorkommt, wird sie
-# automatisch zu einem anklickbaren Link (und vor Spam-Robotern versteckt).
+# Contact email. Wherever this address appears in a text, it automatically
+# becomes a clickable link (hidden from spam robots).
 email: folkloris@bluewin.ch
 
-# Grosser Satz unter dem Logo
+# The large sentence below the logo
 tagline: "... die Folkband vom Orisufer!"
 
-# Text ganz unten auf der Seite
+# Text at the very bottom of the page
 footer: "folkloris@bluewin.ch, 2025. Das Copyright für sämtliche Inhalte dieser Website liegt bei Folkloris."

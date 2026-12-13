@@ -1,13 +1,13 @@
 # ==========================================================================
-#  BANDMITGLIEDER (Liste unter "Über uns")
+#  BAND MEMBERS (the list under "Über uns")
 #
-#  Für jedes Mitglied ein Block:
+#  One block per member:
 #
-#  - name: Vorname Nachname
-#    instruments: Instrument und Instrument
+#  - name: First Last
+#    instruments: Violine und Viola
 #
-#  Erscheint als:  Vorname Nachname - Instrument und Instrument
-#  Die Reihenfolge hier ist die Reihenfolge auf der Seite.
+#  Appears as:  First Last • Violine und Viola
+#  The order here is the order on the site.
 # ==========================================================================
 
 - name: Dóra Stetak

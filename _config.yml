@@ -23,7 +23,7 @@ exclude:
   - reference
   - tools
   - README.md
-  - ANLEITUNG.md
+  - INSTRUCTIONS.md
   - MIGRATION.md
   - Gemfile
   - Gemfile.lock

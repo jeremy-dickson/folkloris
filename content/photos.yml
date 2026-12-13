@@ -1,16 +1,16 @@
 # ==========================================================================
-#  FOTOS
+#  PHOTOS
 #
-#  top    = grosses Foto oben (unter dem Menü)
-#  bottom = Foto ganz unten (über der Fusszeile)
+#  top    = the large photo at the top (below the menu)
+#  bottom = the photo at the very bottom (above the footer)
 #
-#  file:   Name der Bilddatei. Eigene Fotos zuerst in den Ordner
-#          content/uploads/photos hochladen, dann hier den Dateinamen eintragen,
-#          z. B.  file: band-2027.jpg   (siehe ANLEITUNG.md)
-#          Namen ohne ".jpg" (z. B. band-laufwerk-2024) sind die
-#          ursprünglichen Fotos – die liegen woanders, das ist in Ordnung.
-#  alt:    Kurze Beschreibung des Fotos für blinde Menschen und Google
-#  credit: Bildnachweis unter dem Foto – bitte immer angeben!
+#  file:   the image file name. Upload your own photo to the folder
+#          content/uploads/photos first, then enter its name here,
+#          e.g.  file: band-2027.jpg   (see INSTRUCTIONS.md)
+#          Names without ".jpg" (such as band-laufwerk-2024) are the
+#          original photos. They live elsewhere, and that's fine.
+#  alt:    a short description of the photo, for blind visitors and Google
+#  credit: the photo credit shown under the photo. Always include it!
 # ==========================================================================
 
 top:

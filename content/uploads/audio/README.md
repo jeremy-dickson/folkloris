@@ -1,7 +1,7 @@
-# Musik
+# Music
 
-Neue Aufnahmen hier hochladen: **Add file → Upload files**.
+Upload new recordings here: **Add file → Upload files**.
 
-- Format **MP3**, Dateiname **ohne Leerzeichen und Umlaute**,
-  z. B. `balamouk.mp3`.
-- Danach das Stück in `content/listen.yml` eintragen.
+- Format **MP3**, file name **without spaces or umlauts**,
+  e.g. `balamouk.mp3`.
+- Then add the piece to `content/listen.yml`.

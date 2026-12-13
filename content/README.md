@@ -1,20 +1,20 @@
-# Inhalt der Website
+# Website content
 
-**Hier – und nur hier – wird die Website bearbeitet.** Alles ausserhalb
-dieses Ordners ist Technik und muss nicht angefasst werden.
+**Edit the website here, and only here.** Everything outside this folder is
+technical and doesn't need touching.
 
-| Datei / Ordner | Was steht drin |
+| File / folder | What's in it |
 |---|---|
-| `gigs.yml` | Auftritte |
-| `members.yml` | Bandmitglieder und Instrumente |
-| `about.md` | Text „Über uns“ |
-| `contact.md` | Text „Kontakt“ |
-| `photos.yml` | Welches Foto oben und unten steht, mit Bildnachweis |
-| `listen.yml` | Videos und Musik im Abschnitt „Reinhören“ |
-| `settings.yml` | Bandname, E-Mail-Adresse, Satz unter dem Logo, Text ganz unten |
-| `uploads/photos/` | Hier Fotos hochladen |
-| `uploads/videos/` | Hier Videos hochladen (MP4, höchstens 25 MB) |
-| `uploads/audio/` | Hier Musik hochladen (MP3) |
+| `gigs.yml` | Gigs |
+| `members.yml` | Band members and instruments |
+| `about.md` | "Über uns" text |
+| `contact.md` | "Kontakt" text |
+| `photos.yml` | Which photo is at the top and bottom, with photo credits |
+| `listen.yml` | Videos and music in the "Reinhören" section |
+| `settings.yml` | Band name, email address, sentence under the logo, footer text |
+| `uploads/photos/` | Upload photos here |
+| `uploads/videos/` | Upload videos here (MP4, 25 MB at most) |
+| `uploads/audio/` | Upload music here (MP3) |
 
-Oben in jeder Datei steht eine kurze Erklärung. Die ausführliche Anleitung
-ist [ANLEITUNG.md](../ANLEITUNG.md).
+Each file starts with a short explanation. The full guide is
+[INSTRUCTIONS.md](../INSTRUCTIONS.md).
