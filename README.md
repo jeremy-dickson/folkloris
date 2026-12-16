@@ -130,3 +130,16 @@ to "Vergangene" without a commit. It would call
 `POST /repos/{owner}/{repo}/pages/builds` with the workflow token and
 `permissions: pages: write`. Note that GitHub disables scheduled workflows in
 public repos after 60 days without repository activity.
+
+## Search engines and statistics
+
+- `_includes/structured-data.html` adds a hidden schema.org `MusicGroup`
+  description (name, description, logo, Liestal, members from
+  `content/members.yml`). The email address is left out on purpose: it would
+  be plain text there and undo the spam protection.
+- Visitor statistics are GoatCounter, off until `goatcounter:` in `_config.yml`
+  has a code. `assets/js/count.js` is GoatCounter's script (ISC licence),
+  self-hosted so the only outside request is the count itself to
+  `<code>.goatcounter.com`. No cookies; it ignores localhost. The footer note
+  (`stats_note` in `content/settings.yml`) shows only while it's on.
+

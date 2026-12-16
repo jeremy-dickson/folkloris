@@ -1,0 +1,9 @@
+{%- comment -%}
+  Hidden description of the band for search engines (schema.org JSON-LD).
+  Built from content/settings.yml and content/members.yml; nothing to edit here.
+{%- endcomment -%}
+{%- assign s = site.data.settings -%}
+{%- capture members -%}{% for m in site.data.members %}{"@type":"Person","name":{{ m.name | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}{%- endcapture -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","name":{{ s.title | jsonify }},"url":"{{ site.url }}/","description":{{ s.description | jsonify }},"genre":"Folk","logo":"{{ site.url }}/apple-touch-icon.png","image":"{{ site.url }}{{ site.og_image }}","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Liestal","addressCountry":"CH"}},"member":[{{ members }}]}
+</script>

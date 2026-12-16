@@ -1,4 +1,7 @@
 {%- include email.html -%}
 <footer class="site-footer">
   <p>{{ site.data.settings.footer | replace: site.data.settings.email, email_link }}</p>
+  {%- if site.goatcounter and site.goatcounter != "" and site.data.settings.stats_note %}
+  <p class="stats-note">{{ site.data.settings.stats_note }}</p>
+  {%- endif %}
 </footer>

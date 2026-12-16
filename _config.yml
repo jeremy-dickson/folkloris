@@ -7,6 +7,11 @@ lang: de
 og_image: /assets/images/og-image.jpg
 timezone: Europe/Zurich
 
+# Visitor statistics (GoatCounter, no cookies). Put the code you chose at
+# goatcounter.com between the quotes, e.g. "folkloris". Empty = no counter
+# and no footer note.
+goatcounter: "folkloris"
+
 # content/*.yml are the site's data files (site.data.gigs, ...).
 # content/uploads/{photos,videos,audio} are published as they are. (They
 # must not share a name with a .yml here: Jekyll reads folders in data_dir

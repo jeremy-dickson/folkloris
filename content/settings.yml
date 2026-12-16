@@ -21,3 +21,6 @@ tagline: "... die Folkband vom Orisufer!"
 
 # Text at the very bottom of the page
 footer: "folkloris@bluewin.ch, 2025. Das Copyright für sämtliche Inhalte dieser Website liegt bei Folkloris."
+
+# Short note under the footer, shown only while visitor statistics are on
+stats_note: "Anonyme Besucherstatistik ohne Cookies (GoatCounter)."

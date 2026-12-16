@@ -331,6 +331,7 @@ h2 {
   line-height: 20px;
   text-align: center;
 }
+.site-footer .stats-note { margin-top: 6px; font-size: 12px; }
 
 /* ==========================================================================
    Mobile — the Wix 320px design, scaled to the screen width

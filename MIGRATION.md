@@ -131,5 +131,13 @@ for your GitHub Pages site"). They have been stable for years.
 
 - [ ] Send your wife the GitHub address and [INSTRUCTIONS.md](INSTRUCTIONS.md)
       (the address is already filled in at the top).
-- [ ] Optionally submit `https://folkloris.ch/sitemap.xml` in Google Search
-      Console.
+- [ ] **Google Search Console** (search.google.com/search-console): add the
+      domain `folkloris.ch` (it asks for a TXT record at the DNS host; it adds
+      nothing to the site), then submit `https://folkloris.ch/sitemap.xml`.
+- [ ] Check the hidden band description with Google's Rich Results Test
+      (search.google.com/test/rich-results) on `https://folkloris.ch`.
+- [ ] **Visitor statistics:** sign up at goatcounter.com (free, non-commercial),
+      choose a code such as `folkloris`, then put it in `_config.yml` at
+      `goatcounter: "folkloris"`. The counter and a one-line note in the
+      footer switch on together. Statistics are at
+      `https://<code>.goatcounter.com`.
