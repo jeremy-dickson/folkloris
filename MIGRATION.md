@@ -129,6 +129,10 @@ for your GitHub Pages site"). They have been stable for years.
 
 ## 8. Afterwards
 
+- [ ] **Pages CMS:** install the Pages CMS GitHub App for the repository
+      (sign in at https://app.pagescms.org with your GitHub account, add the
+      `folkloris` repository when it asks, giving access to that one
+      repository only). Open each form once and check it loads.
 - [ ] Send your wife the GitHub address and [INSTRUCTIONS.md](INSTRUCTIONS.md)
       (the address is already filled in at the top).
 - [ ] **Google Search Console** (search.google.com/search-console): add the

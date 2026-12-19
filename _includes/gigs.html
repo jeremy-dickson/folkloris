@@ -5,7 +5,12 @@
 {%- endcomment -%}
 {%- assign months = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
 {%- assign today = site.time | date: "%Y%m%d" | plus: 0 -%}
-{%- assign gigs = site.data.gigs | sort: "date" -%}
+{%- comment -%} Sort on a "YYYYMMDD-index" text key: an editor may save dates as text
+  and others as dates, and the two can't be compared directly. {%- endcomment -%}
+{%- capture keys -%}{%- for g in site.data.gigs -%}{%- if g.date and g.date != "" -%}{{ g.date | date: "%Y%m%d" }}-{{ forloop.index0 }},{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign keys = keys | split: "," | sort -%}
+{%- assign gigs = "" | split: "" -%}
+{%- for k in keys -%}{%- assign i = k | split: "-" | last | plus: 0 -%}{%- assign gigs = gigs | push: site.data.gigs[i] -%}{%- endfor -%}
 {%- capture upcoming -%}{%- for g in gigs -%}{%- assign d = g.date | date: "%Y%m%d" | plus: 0 -%}{%- if d >= today -%}{%- include gig.html -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
 {%- capture past -%}{%- for g in gigs -%}{%- assign d = g.date | date: "%Y%m%d" | plus: 0 -%}{%- if d < today -%}{%- include gig.html -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
 <section id="auftritte" class="section band-grey">

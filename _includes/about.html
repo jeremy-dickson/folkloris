@@ -1,8 +1,7 @@
-{%- capture about -%}{% include_relative content/about.md %}{%- endcapture -%}
 <section id="ueber-uns" class="section band-grey">
   <h2>Über uns</h2>
   <div class="text about">
-    {{ about | split: "-->" | last | markdownify }}
+    {{ site.data.texts.about | markdownify }}
     <ul class="members">
       {%- for m in site.data.members %}
       <li><span class="pair-left">{{ m.name }}</span><span class="pair-dot"><span class="vh"> - </span></span><span class="pair-right">{{ m.instruments }}</span></li>

@@ -1,0 +1,247 @@
+# Pages CMS (https://pagescms.org): the editing forms for the website.
+# Editors never need to open this file. Everything shown on the site is in
+# German; the labels and help texts here are in English, for the editor.
+
+settings:
+  content:
+    merge: true          # keep any keys the forms below don't describe
+
+media:
+  - name: photos
+    label: Photos
+    input: content/uploads/photos
+    output: /content/uploads/photos
+    categories: [image]
+    rename: safe
+    maxsize: 3MB
+  - name: videos
+    label: Videos
+    input: content/uploads/videos
+    output: /content/uploads/videos
+    extensions: [mp4, m4v]
+    rename: safe
+    maxsize: 25MB
+  - name: audio
+    label: Music
+    input: content/uploads/audio
+    output: /content/uploads/audio
+    extensions: [mp3]
+    rename: safe
+    maxsize: 15MB
+
+content:
+  # ---------------------------------------------------------------- Gigs
+  - name: gigs
+    label: Gigs (Auftritte)
+    type: file
+    path: content/gigs.yml
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: The site sorts the gigs and splits them into upcoming and past by itself.
+      - name: time
+        label: Time
+        type: string
+        description: Optional, e.g. `20h`. Leave empty if unknown.
+      - name: title
+        label: What
+        type: string
+        required: true
+        description: In German, as it should appear, e.g. `Konzert` or `Private Feier`.
+      - name: place
+        label: Where
+        type: string
+        description: Optional, e.g. `Laufwerk Liestal`.
+
+  # ---------------------------------------------------------------- Reinhören
+  - name: listen
+    label: Videos and music (Reinhören)
+    type: file
+    path: content/listen.yml
+    list: true
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+        description: The occasion, e.g. `Integra Festival Liestal, 23.08.2025`.
+      - name: note
+        label: Note
+        type: string
+        description: "Optional small text next to the heading, e.g. `(Aufnahmen: Attila Stetak)`."
+      - name: videos
+        label: Videos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+            description: Shown on the video.
+          - name: file
+            label: Video file
+            type: file
+            options:
+              media: videos
+            description: >-
+              MP4, at most 25 MB. Make it smaller first: on the Mac, right-click
+              the video in Finder → Quick Actions → Encode Selected Video Files → 720p.
+          - name: poster
+            label: Preview image
+            type: image
+            options:
+              media: photos
+            description: >-
+              Optional. Leave empty to show the video's first frame. The two
+              Integra videos use built-in images, which show no preview here; that's fine.
+          - name: alt
+            label: Description
+            type: string
+            description: One sentence in German about the video, for blind visitors and Google.
+      - name: audio
+        label: Music
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: duration
+            label: Length
+            type: string
+            description: e.g. `03:05`. Shown only while there's no music file.
+          - name: file
+            label: MP3 file
+            type: file
+            options:
+              media: audio
+
+  # ---------------------------------------------------------------- Photos
+  - name: photos
+    label: Photos (top and bottom)
+    type: file
+    path: content/photos.yml
+    fields:
+      - name: top
+        label: Top photo
+        type: object
+        fields:
+          - name: file
+            label: Photo
+            type: image
+            required: true
+            options:
+              media: photos
+            description: >-
+              A JPG about 1600 pixels wide, under 3 MB. On the Mac: open it in
+              Preview → Tools → Adjust Size… → width 1600. The original band
+              photos show no preview here; that's fine.
+          - name: alt
+            label: Description
+            type: string
+            required: true
+            description: One sentence in German about what the photo shows, for blind visitors and Google.
+          - name: credit
+            label: Photo credit
+            type: string
+            required: true
+            description: "Always include it, e.g. `Foto: Patrick Vogt, Laufwerk Liestal, 2024`."
+      - name: bottom
+        label: Bottom photo
+        type: object
+        fields:
+          - name: file
+            label: Photo
+            type: image
+            required: true
+            options:
+              media: photos
+            description: >-
+              A JPG about 1600 pixels wide, under 3 MB. On the Mac: open it in
+              Preview → Tools → Adjust Size… → width 1600. The original band
+              photos show no preview here; that's fine.
+          - name: alt
+            label: Description
+            type: string
+            required: true
+            description: One sentence in German about what the photo shows, for blind visitors and Google.
+          - name: credit
+            label: Photo credit
+            type: string
+            required: true
+            description: "Always include it, e.g. `Foto: Patrick Vogt, Laufwerk Liestal, 2024`."
+
+  # ---------------------------------------------------------------- Members
+  - name: members
+    label: Band members (Über uns)
+    type: file
+    path: content/members.yml
+    list: true
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: instruments
+        label: Instruments
+        type: string
+        description: In German, e.g. `Violine und Viola`.
+
+  # ---------------------------------------------------------------- Texts
+  - name: texts
+    label: Texts (Über uns, Kontakt)
+    type: file
+    path: content/texts.yml
+    fields:
+      - name: about
+        label: Über uns
+        type: text
+        description: New paragraph = leave an empty line in between.
+      - name: contact
+        label: Kontakt
+        type: text
+        description: Just type the email address normally; it becomes a link by itself.
+
+  # ---------------------------------------------------------------- Settings
+  - name: settings
+    label: Settings
+    type: file
+    path: content/settings.yml
+    fields:
+      - name: title
+        label: Band name
+        type: string
+        required: true
+        description: Shown in the browser tab and when the link is shared.
+      - name: description
+        label: Short description
+        type: text
+        description: Shown by Google and when the link is shared.
+      - name: email
+        label: Contact email
+        type: string
+        required: true
+        description: Wherever this address appears in a text, it becomes a link by itself.
+      - name: tagline
+        label: Sentence under the logo
+        type: string
+      - name: footer
+        label: Footer text
+        type: text
+      - name: stats_note
+        label: Statistics note
+        type: string
+        description: Small line under the footer, shown while visitor statistics are on.

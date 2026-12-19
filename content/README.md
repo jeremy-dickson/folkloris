@@ -7,8 +7,7 @@ technical and doesn't need touching.
 |---|---|
 | `gigs.yml` | Gigs |
 | `members.yml` | Band members and instruments |
-| `about.md` | "Über uns" text |
-| `contact.md` | "Kontakt" text |
+| `texts.yml` | "Über uns" and "Kontakt" texts |
 | `photos.yml` | Which photo is at the top and bottom, with photo credits |
 | `listen.yml` | Videos and music in the "Reinhören" section |
 | `settings.yml` | Band name, email address, sentence under the logo, footer text |

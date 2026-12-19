@@ -26,7 +26,7 @@ deploy, which takes about 1–2 minutes.
 | `content/members.yml` | Band members and instruments | editor |
 | `content/photos.yml` | Top and bottom photo: file, alt text, credit | editor |
 | `content/listen.yml` | Videos and audio tracks in the "Reinhören" section | editor |
-| `content/about.md`, `contact.md` | "Über uns" and "Kontakt" text (Markdown) | editor |
+| `content/texts.yml` | "Über uns" and "Kontakt" text (`about`, `contact`; Markdown) | editor |
 | `content/uploads/{photos,videos,audio}/` | Editor uploads, published as-is | editor |
 | `_config.yml` | Technical settings only | maintainer |
 | `_layouts/default.html` | `<head>`, meta and Open Graph tags | maintainer |
@@ -46,7 +46,7 @@ Every editor-facing file starts with instructions in English (the site text itse
   **GitHub Pages only rebuilds on a commit**, so a gig stays under "Kommende"
   until the next commit after its date. See "Daily rebuild" below.
 - **Email obfuscation.** Wherever the address from `content/settings.yml` `email` appears
-  in `content/contact.md` or `footer`, it is replaced by a `mailto:` link whose
+  in `texts.yml` `contact` or `footer`, it is replaced by a `mailto:` link whose
   `@`, `.` and `mailto:` are HTML entities. It works without JavaScript and
   hides the plain address from simple harvesters.
 - **Photos.** `content/photos.yml` `file:` takes either a stem with generated
@@ -142,4 +142,22 @@ public repos after 60 days without repository activity.
   self-hosted so the only outside request is the count itself to
   `<code>.goatcounter.com`. No cookies; it ignores localhost. The footer note
   (`stats_note` in `content/settings.yml`) shows only while it's on.
+
+## Pages CMS
+
+`.pages.yml` describes the editing forms at app.pagescms.org (one form per
+file in `content/`, three media libraries in `content/uploads/`, with size
+limits of 3 MB per photo, 25 MB per video and 15 MB per MP3). It needs the
+Pages CMS GitHub App installed on the repository. Things the templates
+handle because of how Pages CMS saves:
+
+- Media fields store a full path (`/content/uploads/videos/x.mp4`); the
+  templates keep only the file name (`split: "/" | last`), so bare names,
+  paths and the original image stems (`band-laufwerk-2024`) all work.
+- Optional fields may be saved as `""`, so checks are `x and x != ""`.
+- Dates may be saved as text while older ones are YAML dates; `gigs.html`
+  sorts on a `YYYYMMDD-index` text key so the two never get compared.
+- `settings.content.merge: true` keeps any key the forms don't describe.
+  Saving through Pages CMS probably drops the comment boxes at the top of
+  the files; the same help is in the forms' field descriptions.
 

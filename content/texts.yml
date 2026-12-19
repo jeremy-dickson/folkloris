@@ -1,0 +1,16 @@
+# ==========================================================================
+#  TEXTS "ÜBER UNS" AND "KONTAKT"
+#
+#  Easiest to change in Pages CMS. If you edit this file directly:
+#  keep the "about: |" and "contact: |" lines, and indent every line of
+#  text by two spaces. New paragraph = leave an empty line in between.
+#  In "contact", just write the email address normally: it becomes a link
+#  by itself (the address itself is set in content/settings.yml).
+#  The list of band members is in content/members.yml.
+# ==========================================================================
+
+about: |
+  Ob atmosphärisch-ruhig, nostalgisch-schön, frech-originell oder tanzbar-lüpfig: Wir spielen für euch liebevoll ausgewählte Musik aus verschiedenen Kulturen. Taucht mit uns ein in eine Welt voller Genuss und Lebensfreude!
+
+contact: |
+  Wir spielen gerne für euch! Anfragen: folkloris@bluewin.ch
