@@ -1,61 +1,31 @@
-# ==========================================================================
-#  GIGS
-#
-#  One block per gig, like this:
-#
-#  - date: 2027-03-20          <- date: year-month-day, with hyphens
-#    time: 20h                 <- time (optional: just leave the line out)
-#    title: Konzert            <- what
-#    place: Liestal            <- where (optional: just leave the line out)
-#
-#  It appears on the site as:  20. März 2027, 20h • Konzert, Liestal
-#
-#  - The order here doesn't matter: the site sorts the gigs itself.
-#  - The site splits them into "Kommende" (upcoming) and "Vergangene" (past)
-#    by itself. If nothing is upcoming, it shows "In Planung".
-#  - Start every line with exactly as many spaces as in the example.
-#  - If a text contains a colon ":", put it in "quotation marks".
-#  - Write the gig text in German, as it should appear on the site.
-# ==========================================================================
-
 - date: 2024-08-17
-  title: Private Feier
+  title: Private Feier.
   place: Basel
-
 - date: 2024-12-07
   title: Private Feier
   place: Laufwerk Liestal
-
 - date: 2025-04-26
   title: Frühlingsmarkt Liestal
-
 - date: 2025-08-23
   title: Integra Festival Liestal
-
 - date: 2025-09-06
   title: Private Feier
   place: Liestal
-
 - date: 2025-09-21
   title: Kulturfest Laufen
-
 - date: 2025-11-23
   time: 14h
   title: Foyer Public
   place: Theater Basel
-
 - date: 2025-12-19
   title: Private Feier
   place: Laufwerk Liestal
-
 - date: 2025-12-20
   title: Private Feier
   place: Pöstli Rifferswil ZH
-
 - date: 2026-05-30
   title: Private Feier
   place: Liestal
-
 - date: 2026-11-13
   title: Open Mic
   place: Liestal
