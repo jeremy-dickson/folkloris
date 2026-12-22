@@ -26,6 +26,7 @@ exclude:
   - "content/*.md"
   - "content/uploads/*/README.md"
   - archive-unused
+  - google-docs
   - reference
   - tools
   - README.md

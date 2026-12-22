@@ -16,3 +16,6 @@ reference/*.png
 # Full-quality media masters and unused Wix downloads stay local
 reference/media-original/
 archive-unused/
+
+# Drafts for the shared Google Docs (may hold account details): local only
+google-docs/
