@@ -3,7 +3,8 @@
 For Jeremy. Nothing here has been done; every step is yours. Work top to
 bottom: the order is chosen so the site and email are never offline.
 
-**Hard deadline: turn off Wix auto-renewal before 10 January 2027.**
+**Status:** live on https://folkloris.ch since 21 December 2026; Wix plan
+cancelled (runs out 29 January 2027).
 
 What we know (read-only DNS lookup, 2026-12-12):
 
@@ -121,11 +122,12 @@ for your GitHub Pages site"). They have been stable for years.
 
 ## 7. Close Wix
 
-- [ ] **Before 10 January 2027:** Wix → Account → **Premium Subscriptions** →
-      turn off **auto-renew** for the site plan (and for the domain, if the
-      domain is at Wix and has been transferred out).
-- [ ] Only after the new site and email have run fine for a few days: cancel
-      the plan. Don't delete the Wix site until you're sure nothing is missing.
+- [x] **Done 2026-12-22:** Premium plan cancelled (auto-renew off). It stays
+      active until **29 January 2027**, then the plan ends and Wix
+      disconnects the domain from the Wix site. Nothing more is charged.
+      The domain itself stays at Hostpoint and isn't affected.
+- [ ] Optional, after 29 January 2027: delete the Wix site, once you're sure
+      nothing is missing (its content stays saved in the Wix account until then).
 
 ## 8. Afterwards
 
