@@ -9,6 +9,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.data.settings.title }} – {{ site.data.settings.tagline | remove_first: "... " }}</title>
   <meta name="description" content="{{ site.data.settings.description }}">
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   <link rel="canonical" href="{{ site.url }}/">
 
   <meta property="og:type" content="website">
@@ -36,7 +39,7 @@
   {% include structured-data.html %}
 </head>
 <body>
-  <a class="skip-link" href="#ueber-uns">Zum Inhalt springen</a>
+  <a class="skip-link" href="{% if page.noindex %}#inhalt{% else %}#ueber-uns{% endif %}">Zum Inhalt springen</a>
   {{ content }}
   {%- if site.goatcounter and site.goatcounter != "" %}
   <!-- Visitor statistics: GoatCounter, no cookies, no personal data. count.js is self-hosted. -->

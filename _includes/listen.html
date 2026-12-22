@@ -53,4 +53,6 @@
     {%- endif %}
   </div>
   {%- endfor %}
+  {%- comment -%} Only one recording plays at a time: starting one pauses the others. {%- endcomment %}
+  <script>document.addEventListener("play",function(e){document.querySelectorAll("video,audio").forEach(function(m){if(m!==e.target)m.pause()})},true);</script>
 </section>

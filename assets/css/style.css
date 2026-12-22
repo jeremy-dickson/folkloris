@@ -283,44 +283,30 @@ h2 {
 /* ---------- 6. Kontakt ---------- */
 
 .contact { padding: 64px 20px 54px; }
+.not-found .contact-text p + p { margin-top: 20px; }
 .contact-text {
   margin-top: 32px;
   font-size: 20px;
   line-height: 1.5;
   text-align: center;
 }
-.contact-text .btn { margin-left: 8px; }
 
-/* Pill button: orange gradient, black circular arrow on the right.
-   Dark text on purpose: white on this orange fails contrast. */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 5px 5px 5px 22px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+/* Email link (Kontakt and footer): quiet text link with an envelope icon
+   and a thin underline that turns orange on hover and keyboard focus */
+.email-link {
+  display: inline-block;
+  padding-bottom: 4px;
+  line-height: 1.2;
+  border-bottom: 1px solid #dadada;
   color: var(--ink);
-  font-size: 18px;
   font-weight: 500;
-  line-height: 1;
   text-decoration: none;
-  vertical-align: middle;
-  transition: box-shadow 0.15s ease;
+  transition: border-color 0.2s ease;
 }
-.btn:hover { color: var(--ink); box-shadow: 0 10px 24px -12px rgba(217, 87, 42, 0.8); }
-.btn-arrow {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fff;
-  transition: transform 0.15s ease;
-}
-.btn:hover .btn-arrow { transform: translateX(3px); }
-@media (prefers-reduced-motion: reduce) { .btn, .btn-arrow { transition: none; } }
+.email-link:hover, .email-link:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
+.email-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+.email-icon { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 12px; vertical-align: -0.22em; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .email-link { transition: none; } }
 
 /* ---------- Footer ---------- */
 
@@ -398,9 +384,8 @@ h2 {
 
   .contact { padding: calc(28 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u)); }
   .contact-text { margin-top: calc(16 * var(--u)); font-size: calc(17 * var(--u)); }
-  .contact-text .btn { margin: calc(14 * var(--u)) 0 0; }
-  .btn { gap: calc(10 * var(--u)); padding: calc(4 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(18 * var(--u)); font-size: calc(16 * var(--u)); }
-  .btn-arrow { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  /* sentence and link on two centred lines */
+  .contact-text .email-link { display: table; margin: calc(8 * var(--u)) auto 0; }
 
   .site-footer {
     padding: calc(20 * var(--u));
